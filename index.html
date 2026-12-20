@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    background:radial-gradient(ellipse at center,#390d25,#100713 80%);
+    width:100vw;height:100vh;overflow:hidden;
+}
+svg{width:100%;height:100%;display:block}
+#bouquet{
+    transform-origin:450px 650px;
+    animation:sway 6s ease-in-out infinite;
+}
+.petal{
+    fill:url(#rose);
+    stroke:#ff829e;
+    stroke-width:1;
+}
+.orchid{
+    fill:url(#white);
+    stroke:#fff;
+    stroke-width:1.2;
+}
+.stem{fill:none;stroke:#397342;stroke-width:6;stroke-linecap:round}
+.leaf{fill:url(#leaf);stroke:#8ac477;stroke-width:1}
+.spark{
+    fill:#fff9d9;
+    filter:url(#glow);
+    animation:twinkle 2s ease-in-out infinite alternate;
+}
+@keyframes sway{
+    0%,100%{transform:rotate(-1deg)}
+    50%{transform:rotate(1deg)}
+}
+@keyframes twinkle{
+    from{opacity:.15;transform:scale(.7)}
+    to{opacity:1;transform:scale(1.5)}
+}
+</style>
+</head>
+<body>
+
+<svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMid meet">
+<defs>
+<radialGradient id="rose">
+<stop offset="0%" stop-color="#ffb5c6"/>
+<stop offset="35%" stop-color="#ed1748"/>
+<stop offset="75%" stop-color="#a00032"/>
+<stop offset="100%" stop-color="#450018"/>
+</radialGradient>
+<radialGradient id="white">
+<stop offset="0%" stop-color="#fff"/>
+<stop offset="75%" stop-color="#fff0fa"/>
+<stop offset="100%" stop-color="#d9b5e8"/>
+</radialGradient>
+<radialGradient id="leaf">
+<stop stop-color="#8cb96b"/>
+<stop offset="100%" stop-color="#174326"/>
+</radialGradient>
+<linearGradient id="wrap" x2="1" y2="1">
+<stop stop-color="#ffe0ed"/>
+<stop offset=".5" stop-color="#ff8eb7"/>
+<stop offset="1" stop-color="#a71950"/>
+</linearGradient>
+<linearGradient id="ribbon" x2="1" y2="1">
+<stop stop-color="#ffb0c9"/>
+<stop offset=".5" stop-color="#b90042"/>
+<stop offset="1" stop-color="#ff80ac"/>
+</linearGradient>
+<filter id="glow">
+<feGaussianBlur stdDeviation="3" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+
+<g id="bouquet">
+<g id="stems"></g>
+<g id="leaves"></g>
+<g id="flowers"></g>
+
+<!-- Bouquet wrapping -->
+<path d="M140 445 Q450 550 760 445 L650 900 L250 900Z"
+fill="url(#wrap)" stroke="#ffb4d0" stroke-width="5"/>
+
+<path d="M140 445 L250 900 M760 445 L650 900"
+stroke="#fff0f8" stroke-width="4" opacity=".7"/>
+
+<path d="M185 470 Q450 580 715 470"
+fill="none" stroke="#fff" stroke-width="5" opacity=".5"/>
+
+<path d="M250 900 L340 520 L450 610 L560 520 L650 900"
+fill="#d72b65" opacity=".22"/>
+
+<!-- Satin bow -->
+<path d="M450 700 C330 600 250 655 300 740 Q370 800 450 725Z"
+fill="url(#ribbon)" stroke="#ffc2d8" stroke-width="4"/>
+<path d="M450 700 C570 600 650 655 600 740 Q530 800 450 725Z"
+fill="url(#ribbon)" stroke="#ffc2d8" stroke-width="4"/>
+<path d="M420 720 L365 880 L450 820 L510 880 L480 720Z"
+fill="url(#ribbon)" stroke="#ffc2d8" stroke-width="3"/>
+<ellipse cx="450" cy="714" rx="34" ry="28"
+fill="#ffabc8" stroke="#fff0f8" stroke-width="4"/>
+<circle cx="450" cy="714" r="12" fill="#fff0b9" filter="url(#glow)"/>
+</g>
+</svg>
+
+<script>
+const stems=document.getElementById("stems");
+const leaves=document.getElementById("leaves");
+const flowers=document.getElementById("flowers");
+
+const roses=[
+[450,105,1.25],[350,135,1.1],[550,135,1.1],
+[260,190,1.1],[430,200,1.15],[620,190,1.1],
+[175,275,1],[340,270,1.1],[510,270,1.1],[710,275,1],
+[240,360,1.05],[410,350,1.1],[580,360,1.05],
+[110,390,.9],[310,420,1],[480,420,1],[680,410,1],
+[175,480,.9],[390,480,1],[570,480,.95],[760,450,.9],
+[330,530,.8],[490,530,.85],[620,520,.8]
+];
+
+const orchids=[
+[310,90,.9],[500,75,.9],
+[200,160,.9],[680,150,.9],
+[390,160,.9],[570,210,.9],
+[130,260,.85],[300,320,.85],
+[470,320,.9],[650,310,.9],
+[220,420,.8],[550,420,.8]
+];
+
+function makeRose(x,y,s){
+ const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+ g.setAttribute("transform",`translate(${x} ${y}) scale(${s})`);
+
+ for(let layer=0;layer<3;layer++){
+  for(let i=0;i<10;i++){
+   const p=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
+   const a=i*36+layer*18;
+   p.setAttribute("cx",0);
+   p.setAttribute("cy",layer===0?-20:layer===1?-13:-7);
+   p.setAttribute("rx",layer===0?13:layer===1?10:7);
+   p.setAttribute("ry",layer===0?25:layer===1?19:12);
+   p.setAttribute("transform",`rotate(${a})`);
+   p.setAttribute("class","petal");
+   g.appendChild(p);
+  }
+ }
+ const center=document.createElementNS("http://www.w3.org/2000/svg","circle");
+ center.setAttribute("r",7);
+ center.setAttribute("fill","#ffb1a2");
+ g.appendChild(center);
+ flowers.appendChild(g);
+}
+
+function makeOrchid(x,y,s){
+ const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+ g.setAttribute("transform",`translate(${x} ${y}) scale(${s})`);
+
+ for(let i=0;i<5;i++){
+  const p=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
+  p.setAttribute("cx",0);
+  p.setAttribute("cy",-22);
+  p.setAttribute("rx",17);
+  p.setAttribute("ry",30);
+  p.setAttribute("transform",`rotate(${i*72})`);
+  p.setAttribute("class","orchid");
+  g.appendChild(p);
+ }
+ const center=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
+ center.setAttribute("rx",10);
+ center.setAttribute("ry",14);
+ center.setAttribute("fill","#f5b43c");
+ center.setAttribute("stroke","#fff");
+ g.appendChild(center);
+
+ const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");
+ dot.setAttribute("cy",-4);
+ dot.setAttribute("r",4);
+ dot.setAttribute("fill","#b94b65");
+ g.appendChild(dot);
+
+ flowers.appendChild(g);
+}
+
+function makeStem(x,y,i){
+ const p=document.createElementNS("http://www.w3.org/2000/svg","path");
+ p.setAttribute("d",`M${x} ${y+15} Q${x+(450-x)*.5} 550 450 790`);
+ p.setAttribute("class","stem");
+ stems.appendChild(p);
+
+ if(i%2===0){
+  const l=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
+  l.setAttribute("cx",x+(450-x)*.3);
+  l.setAttribute("cy",510+(i%4)*15);
+  l.setAttribute("rx",13);
+  l.setAttribute("ry",35);
+  l.setAttribute("transform",`rotate(${i%2?35:-35} ${x+(450-x)*.3} 510)`);
+  l.setAttribute("class","leaf");
+  leaves.appendChild(l);
+ }
+}
+
+roses.forEach(([x,y,s],i)=>{
+ makeStem(x,y,i);
+ makeRose(x,y,s);
+});
+
+orchids.forEach(([x,y,s],i)=>{
+ makeStem(x,y,i+25);
+ makeOrchid(x,y,s);
+});
+
+// Tiny natural highlights
+for(let i=0;i<100;i++){
+ const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+ c.setAttribute("cx",150+Math.random()*600);
+ c.setAttribute("cy",100+Math.random()*450);
+ c.setAttribute("r",1+Math.random()*2);
+ c.setAttribute("class","spark");
+ c.style.animationDelay=Math.random()*3+"s";
+ flowers.appendChild(c);
+}
+</script>
+</body>
+</html>
